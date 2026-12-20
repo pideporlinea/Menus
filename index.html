@@ -1,1 +1,95 @@
-<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pide por Línea MX</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px"><h1>Pide por Línea MX</h1><p>Tu menú digital con pedidos por WhatsApp.</p></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pide por Línea MX · Tu menú digital con pedidos por WhatsApp</title>
+<meta name="description" content="Menú digital con código QR para que tus clientes te manden su pedido por WhatsApp. Para restaurantes, fondas, taquerías y cafeterías.">
+<style>
+:root{--sage:#7d9a86;--sage-d:#5e7c68;--beige:#f3ece1;--gray:#6b6f6c;--ink:#2f3a33;--wa:#25D366}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;font-weight:700;letter-spacing:.2px;color:var(--sage-d)}
+.hero{background:var(--beige);padding:40px 0 44px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 12px}
+.hero p{font-size:1.08rem;color:var(--gray);margin:0 0 24px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:15px 18px;border-radius:12px;margin-top:12px;font-size:1.02rem}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.alt{background:#fff;color:var(--sage-d);border:2px solid var(--sage)}
+section{padding:34px 0}
+h2{font-size:1.4rem;margin:0 0 16px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;background:var(--beige);border-radius:14px;padding:14px 16px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sage);color:#fff;font-weight:700;display:grid;place-items:center}
+.step b{display:block}
+.step span{color:var(--gray);font-size:.95rem}
+ul.ok{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ok li{padding-left:28px;position:relative}
+ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--sage-d);font-weight:700}
+.demos{display:grid;gap:10px}
+.demos a{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--beige);background:#fff;border-radius:12px;padding:14px 16px;font-weight:600}
+.demos a small{display:block;font-weight:400;color:var(--gray)}
+.cta{background:var(--sage-d);color:#fff;text-align:center;padding:38px 0}
+.cta h2{margin-bottom:8px}.cta p{margin:0 0 6px;opacity:.9}
+footer{padding:22px 0 34px;color:var(--gray);font-size:.82rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap"><header>Pide por Línea MX</header></div>
+
+<div class="hero"><div class="wrap">
+  <h1>Tu menú digital, con pedidos directo a tu WhatsApp</h1>
+  <p>Tus clientes escanean un código QR, arman su pedido y te lo mandan listo por WhatsApp. Sin comisiones por pedido y sin apps que descargar.</p>
+  <a class="btn wa" id="btnWa" href="#">Quiero mi menú</a>
+  <a class="btn alt" href="demo.html">Ver un menú de ejemplo</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>El cliente escanea tu QR</b><span>Lo pones en tu mostrador, en tu puerta o en tus redes sociales.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>Elige y arma su pedido</b><span>Ve tus platillos, tamaños y extras, y el total al momento.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>Te llega por WhatsApp</b><span>Nombre, entrega, dirección, forma de pago y pedido completo, en un solo mensaje.</span></div></div>
+  </div>
+</div></section>
+
+<section style="background:var(--beige)"><div class="wrap">
+  <h2>Qué incluye tu menú</h2>
+  <ul class="ok">
+    <li>Tus platillos con precio, descripción y fotos</li>
+    <li>Tamaños y extras (chico, grande, con queso…)</li>
+    <li>Costo de envío por zona y envío gratis desde cierto monto</li>
+    <li>Horario de atención: avisa cuando estás cerrado</li>
+    <li>Pago en efectivo, transferencia o lo que manejes</li>
+    <li>Código QR listo para imprimir</li>
+    <li>Se ve bien en cualquier celular</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Mira ejemplos</h2>
+  <div class="demos">
+    <a href="demo.html#taqueria">Taquería<small>Tamaños, extras y envío por zona</small></a>
+    <a href="demo.html#pasteleria">Pastelería<small>Pedidos con anticipación</small></a>
+    <a href="demo.html#cafeteria">Cafetería<small>Solo para recoger, con horario</small></a>
+  </div>
+</div></section>
+
+<div class="cta"><div class="wrap">
+  <h2>¿Lo hacemos para tu negocio?</h2>
+  <p>Mándanos tu menú por WhatsApp y te lo armamos.</p>
+  <a class="btn wa" id="btnWa2" href="#">Escribir por WhatsApp</a>
+</div></div>
+
+<footer><div class="wrap">Pide por Línea MX · Ciudad de México<br>Servicio independiente, no afiliado a Meta ni a WhatsApp.</div></footer>
+
+<script>
+const NUM="525530743278";
+const msg="Hola, vi su página Pide por Línea MX y quiero un menú digital para mi negocio.";
+const url="https://wa.me/"+NUM+"?text="+encodeURIComponent(msg);
+document.getElementById("btnWa").href=url;
+document.getElementById("btnWa2").href=url;
+</script>
+</body>
+</html>
