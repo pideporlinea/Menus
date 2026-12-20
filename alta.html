@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alta de menú digital</title>
+<meta name="claude:search" content="Formulario de alta para negocios que quieren un menú digital con pedidos por WhatsApp. Se capturan datos del negocio, horario por día, formas de entrega y zonas de envío, formas de pago y la lista de productos con precios, tamaños y extras. Al final genera un resumen listo para enviar por WhatsApp. Estilo claro y minimalista.">
+<style>
+:root{--bg:#FAF7F2;--card:#fff;--ink:#2B2926;--muted:#7C766D;--line:#ECE5DA;--soft:#F3EDE3;--accent:#5E7F68;--accent-d:#4B6754;--wa:#25D366;--wa-ink:#06361A;--err:#B3261E;--r:16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:40px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:26px 0 8px}
+.top h1{margin:0;font-size:1.6rem;line-height:1.15;letter-spacing:-.01em}
+.top p{margin:8px 0 0;color:var(--muted)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--muted)}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Alta de tu menú digital</h1>
+  <p>Llena lo que sepas. Al final se arma un resumen y lo mandas por WhatsApp. Lo que falte lo vemos después.</p>
+  <div class="steps"><span>1 · Negocio</span><span>2 · Horario</span><span>3 · Entrega y pago</span><span>4 · Productos</span></div>
+</div></header>
+
+<style>
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.sec h2{margin:0 0 4px;font-size:1.1rem}
+.sec .sub{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.field{margin:14px 0;border:0;padding:0;min-width:0}
+.field>label,.field>legend{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;padding:0}
+.field small.h{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
+input[type=text],input[type=tel],input[type=number],textarea,select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 13px;font-size:1rem}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:600;color:var(--muted)}
+.opt input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.err{display:block;color:var(--err);font-size:.85rem;margin-top:5px}
+[aria-invalid="true"]{border-color:var(--err)!important}
+.dia{display:grid;grid-template-columns:84px 1fr 1fr auto;gap:8px;align-items:center;margin:8px 0}
+.dia b{font-size:.92rem}
+.dia input[type=time]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;font-size:.95rem}
+.dia input[type=time]:disabled{opacity:.4}
+.dia .cer{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.link{border:0;background:none;color:var(--accent);text-decoration:underline;padding:6px 0;font-size:.9rem;font-weight:600}
+</style>
+<main class="wrap">
+<form id="form" novalidate autocomplete="off">
+
+<section class="sec" id="s1"><h2>1 · Tu negocio</h2><p class="sub">Lo que verá el cliente arriba del menú.</p>
+  <div class="field"><label for="negocio">Nombre del negocio</label><input type="text" id="negocio" maxlength="60" placeholder="Ej. Tacos El Güero"><small class="err" data-err="negocio"></small></div>
+  <div class="field"><label for="giro">Giro</label>
+    <select id="giro"><option value="">Elige uno</option><option>Taquería</option><option>Pastelería</option><option>Cafetería</option><option>Dulces y antojitos</option><option>Comida corrida</option><option>Otro</option></select></div>
+  <div class="field"><label for="frase">Frase corta</label><input type="text" id="frase" maxlength="70" placeholder="Ej. Tacos, tortas y aguas frescas"></div>
+  <div class="field"><label for="wa">WhatsApp donde recibirás los pedidos</label><input type="tel" id="wa" inputmode="numeric" maxlength="20" placeholder="10 dígitos con lada. Ej. 55 1234 5678"><small class="err" data-err="wa"></small></div>
+  <div class="field"><label for="resp">Tu nombre (responsable)</label><input type="text" id="resp" maxlength="60" placeholder="Nombre y apellido"><small class="err" data-err="resp"></small></div>
+  <div class="two">
+    <div class="field"><label for="color">Color de tu marca</label><input type="color" id="color" value="#5E7F68"></div>
+    <div class="field"><label for="redes">Instagram o Facebook</label><input type="text" id="redes" maxlength="60" placeholder="@tunegocio"></div>
+  </div>
+  <div class="field"><label for="aviso">Aviso para tus clientes (opcional)</label><textarea id="aviso" rows="2" maxlength="140" placeholder="Ej. Pasteles con 24 horas de anticipación"></textarea></div>
+</section>
+
+<section class="sec" id="s2"><h2>2 · Horario de atención</h2><p class="sub">El menú muestra "Abierto" o "Cerrado" según la hora.</p>
+  <div id="dias"></div>
+  <button type="button" class="link" id="copiar">Copiar el horario del lunes a todos los días</button>
+</section>
+
+<section class="sec" id="s3"><h2>3 · Entrega y pago</h2>
+  <fieldset class="field"><legend>¿Cómo entregas?</legend>
+    <div class="opts"><label class="opt"><input type="checkbox" id="e-recoger" checked><span>Recoger en local</span></label><label class="opt"><input type="checkbox" id="e-envio"><span>Envío a domicilio</span></label></div>
+    <small class="err" data-err="entrega"></small></fieldset>
+  <div id="envio-box" hidden>
+    <div class="field"><label for="zonas">Zonas de envío y costo</label><textarea id="zonas" rows="4" placeholder="Una por línea. Ej.&#10;Colonia Centro - 20&#10;Colonias cercanas - 35&#10;Zona lejana - 50"></textarea><small class="h">Escribe la zona, un guion y el costo en pesos.</small></div>
+    <div class="field"><label for="gratis">Envío gratis desde (opcional)</label><input type="number" id="gratis" inputmode="numeric" min="0" placeholder="Ej. 300"><small class="h">Monto del pedido a partir del cual el envío no se cobra.</small></div>
+  </div>
+  <fieldset class="field"><legend>Formas de pago que aceptas</legend>
+    <div class="opts"><label class="opt"><input type="checkbox" name="pago" value="Efectivo" checked><span>Efectivo</span></label><label class="opt"><input type="checkbox" name="pago" value="Transferencia"><span>Transferencia</span></label><label class="opt"><input type="checkbox" name="pago" value="Tarjeta (terminal)"><span>Tarjeta (terminal)</span></label></div>
+    <small class="err" data-err="pago"></small></fieldset>
+</section>
+
+<section class="sec" id="s4"><h2>4 · Tus productos</h2>
+  <p class="sub">Un renglón por producto. Si tiene tamaños o extras, escríbelos como en los ejemplos.</p>
+  <div id="prods"></div>
+  <small class="err" data-err="prods"></small>
+  <button type="button" class="link" id="add-prod">+ Agregar otro producto</button>
+  <div class="field"><label for="fotos">Fotos y logo</label><small class="h" style="margin-top:0">Después de enviar este resumen, manda por el mismo chat de WhatsApp una foto por producto y tu logo. Si no tienes fotos, usamos ilustraciones de ejemplo.</small></div>
+</section>
+
+<style>
+.prod{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
+.prod-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.prod-h b{font-size:.9rem;color:var(--muted)}
+.prod .x{border:0;background:none;color:var(--muted);font-size:.85rem;text-decoration:underline}
+.prod input,.prod select{background:var(--card);margin-top:8px}
+.prod small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.send{position:sticky;bottom:12px}
+.btn{width:100%;border:0;border-radius:999px;padding:14px 18px;font-weight:800;background:var(--wa);color:var(--wa-ink);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(43,41,38,.18);text-decoration:none}
+.btn.alt{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;margin-top:10px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.res h2{margin:0 0 6px}
+.res pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:280px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="send"><button type="submit" class="btn" id="btn-generar">Generar resumen</button></div>
+</form>
+
+<section class="res" id="res" hidden>
+  <h2>Resumen listo</h2>
+  <p style="color:var(--muted);margin:0 0 10px">Revísalo y mándalo por WhatsApp. Después envía tus fotos y logo por el mismo chat.</p>
+  <pre id="res-txt"></pre>
+  <a class="btn" id="res-wa" href="#" target="_blank" rel="noopener" style="margin-top:12px">Enviar por WhatsApp</a>
+  <button type="button" class="btn alt" id="res-copy">Copiar resumen</button>
+  <button type="button" class="link" id="res-edit">Volver y corregir</button>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== Configuración: número de quien recibe las altas ===== */
+const MI_WHATSAPP = "525530743278";   // código país + número, sin + ni espacios
+const STORE = "alta_menu_borrador_v1";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS = [["lun","Lunes"],["mar","Martes"],["mie","Miércoles"],["jue","Jueves"],["vie","Viernes"],["sab","Sábado"],["dom","Domingo"]];
+const CATS = ["Entradas","Platillos","Tacos","Tortas","Antojitos","Pasteles","Postres","Galletas","Café","Bebidas","Otros"];
+let prodN = 0;
+
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
+
+/* ---------- Construcción ---------- */
+function buildDias(){
+  $("#dias").innerHTML = DIAS.map(([k, n]) => `<div class="dia" data-d="${k}">
+    <b>${n}</b><input type="time" aria-label="${n} abre" class="ab" value="${k === "dom" ? "" : "09:00"}">
+    <input type="time" aria-label="${n} cierra" class="ci" value="${k === "dom" ? "" : "20:00"}">
+    <label class="cer"><input type="checkbox" class="ce" ${k === "dom" ? "checked" : ""}>Cerrado</label></div>`).join("");
+  document.querySelectorAll(".dia").forEach(syncDia);
+}
+function syncDia(row){ const c = row.querySelector(".ce").checked; row.querySelectorAll("input[type=time]").forEach(i => i.disabled = c); }
+function addProd(v = {}){
+  prodN++;
+  const el = document.createElement("div");
+  el.className = "prod"; el.dataset.n = prodN;
+  el.innerHTML = `<div class="prod-h"><b>Producto</b><button type="button" class="x" data-x>Quitar</button></div>
+    <input type="text" class="p-nom" maxlength="60" placeholder="Nombre. Ej. Tacos al pastor" aria-label="Nombre del producto">
+    <select class="p-cat" aria-label="Categoría">${CATS.map(c => `<option>${c}</option>`).join("")}</select>
+    <input type="text" class="p-desc" maxlength="90" placeholder="Descripción corta (opcional)" aria-label="Descripción">
+    <input type="text" class="p-pre" maxlength="90" placeholder="Precio. Ej. 30  o  Chico 30, Grande 50" aria-label="Precio o tamaños">
+    <small>Un solo precio, o tamaños separados por coma.</small>
+    <input type="text" class="p-ext" maxlength="90" placeholder="Extras (opcional). Ej. Queso +15, Aguacate +12" aria-label="Extras">`;
+  $("#prods").appendChild(el);
+  el.querySelector(".p-nom").value = v.nom || ""; el.querySelector(".p-cat").value = v.cat || CATS[1];
+  el.querySelector(".p-desc").value = v.desc || ""; el.querySelector(".p-pre").value = v.pre || ""; el.querySelector(".p-ext").value = v.ext || "";
+}
+
+/* ---------- Borrador (se guarda solo) ---------- */
+function gather(){
+  const o = { f:{}, dias:{}, prods:[], pagos:[], envio:$("#e-envio").checked, recoger:$("#e-recoger").checked };
+  ["negocio","giro","frase","wa","resp","color","redes","aviso","zonas","gratis"].forEach(i => o.f[i] = $("#" + i).value);
+  document.querySelectorAll(".dia").forEach(r => o.dias[r.dataset.d] = { ab:r.querySelector(".ab").value, ci:r.querySelector(".ci").value, ce:r.querySelector(".ce").checked });
+  document.querySelectorAll('input[name="pago"]:checked').forEach(i => o.pagos.push(i.value));
+  document.querySelectorAll(".prod").forEach(p => o.prods.push({ nom:p.querySelector(".p-nom").value, cat:p.querySelector(".p-cat").value, desc:p.querySelector(".p-desc").value, pre:p.querySelector(".p-pre").value, ext:p.querySelector(".p-ext").value }));
+  return o;
+}
+function saveDraft(){ try { localStorage.setItem(STORE, JSON.stringify(gather())); } catch(e){} }
+function restore(){
+  try {
+    const o = JSON.parse(localStorage.getItem(STORE) || "null"); if (!o) return false;
+    Object.entries(o.f || {}).forEach(([k, v]) => { const e = $("#" + k); if (e) e.value = v; });
+    document.querySelectorAll(".dia").forEach(r => { const d = (o.dias || {})[r.dataset.d]; if (d) { r.querySelector(".ab").value = d.ab; r.querySelector(".ci").value = d.ci; r.querySelector(".ce").checked = d.ce; syncDia(r); } });
+    $("#e-envio").checked = !!o.envio; $("#e-recoger").checked = o.recoger !== false; $("#envio-box").hidden = !o.envio;
+    document.querySelectorAll('input[name="pago"]').forEach(i => i.checked = (o.pagos || []).includes(i.value));
+    $("#prods").innerHTML = ""; (o.prods || []).forEach(addProd);
+    return true;
+  } catch(e){ return false; }
+}
+
+/* ---------- Validación y resumen ---------- */
+function normWA(v){
+  const d = String(v).replace(/\D/g, "");
+  if (d.length === 10) return "52" + d;
+  if (d.length === 12 && d.startsWith("52")) return d;
+  if (d.length === 13 && d.startsWith("521")) return "52" + d.slice(3);
+  return "";
+}
+function parsePrecio(t){
+  const s = t.trim(); if (!s) return null;
+  if (/^\$?\s*\d+([.,]\d+)?$/.test(s)) return { tipo:"fijo", texto:"$" + s.replace(/[$\s]/g, "") };
+  const partes = s.split(",").map(x => x.trim()).filter(Boolean);
+  if (partes.length && partes.every(p => /\d/.test(p))) return { tipo:"tamanos", texto:partes.join(" / ") };
+  return null;
+}
+function validar(o){
+  const e = {};
+  if (!o.f.negocio.trim()) e.negocio = "Escribe el nombre de tu negocio.";
+  if (!normWA(o.f.wa)) e.wa = "Escribe 10 dígitos con lada. Ej. 55 1234 5678.";
+  if (!o.f.resp.trim()) e.resp = "Escribe tu nombre.";
+  if (!o.envio && !o.recoger) e.entrega = "Elige al menos una forma de entrega.";
+  if (!o.pagos.length) e.pago = "Elige al menos una forma de pago.";
+  const llenos = o.prods.filter(p => p.nom.trim() || p.pre.trim());
+  const buenos = llenos.filter(p => p.nom.trim() && parsePrecio(p.pre));
+  if (!buenos.length) e.prods = "Agrega al menos un producto con nombre y precio.";
+  else if (llenos.length !== buenos.length) e.prods = "Revisa los productos: cada uno necesita nombre y un precio como 30 o Chico 30, Grande 50.";
+  return e;
+}
+function resumen(o){
+  const f = o.f, L = [];
+  L.push("*ALTA DE MENÚ DIGITAL*", "");
+  L.push(`*Negocio:* ${f.negocio.trim()}`);
+  if (f.giro) L.push(`*Giro:* ${f.giro}`);
+  if (f.frase.trim()) L.push(`*Frase:* ${f.frase.trim()}`);
+  L.push(`*WhatsApp de pedidos:* ${normWA(f.wa)}`, `*Responsable:* ${f.resp.trim()}`, `*Color:* ${f.color}`);
+  if (f.redes.trim()) L.push(`*Redes:* ${f.redes.trim()}`);
+  if (f.aviso.trim()) L.push(`*Aviso:* ${f.aviso.trim()}`);
+  L.push("", "*Horario:*");
+  DIAS.forEach(([k, n]) => { const d = o.dias[k]; L.push(`${n}: ${d.ce || !d.ab || !d.ci ? "Cerrado" : d.ab + " a " + d.ci}`); });
+  L.push("", `*Entrega:* ${[o.recoger ? "Recoger en local" : "", o.envio ? "Envío a domicilio" : ""].filter(Boolean).join(" y ")}`);
+  if (o.envio) {
+    if (f.zonas.trim()) L.push("*Zonas de envío:*", ...f.zonas.trim().split("\n").map(z => "• " + z.trim()).filter(z => z.length > 2));
+    if (f.gratis) L.push(`*Envío gratis desde:* $${f.gratis}`);
+  }
+  L.push(`*Pagos:* ${o.pagos.join(", ")}`, "", "*Productos:*");
+  o.prods.filter(p => p.nom.trim() && parsePrecio(p.pre)).forEach((p, i) => {
+    const pr = parsePrecio(p.pre);
+    L.push(`${i + 1}. ${p.nom.trim()} (${p.cat}) — ${pr.texto}${p.desc.trim() ? " — " + p.desc.trim() : ""}${p.ext.trim() ? " — Extras: " + p.ext.trim() : ""}`);
+  });
+  L.push("", "_Te mando mis fotos y logo por este chat._");
+  return L.join("\n");
+}
+function showErrors(e){
+  document.querySelectorAll("[data-err]").forEach(x => x.textContent = e[x.dataset.err] || "");
+  ["negocio","wa","resp"].forEach(i => $("#" + i).setAttribute("aria-invalid", e[i] ? "true" : "false"));
+  const first = e.negocio ? $("#negocio") : e.wa ? $("#wa") : e.resp ? $("#resp") : e.entrega ? $("#e-recoger") : e.pago ? document.querySelector('input[name="pago"]') : e.prods ? document.querySelector(".p-nom") : null;
+  if (first) { first.scrollIntoView({ block:"center", behavior:"smooth" }); first.focus({ preventScroll:true }); }
+}
+
+/* ---------- Eventos ---------- */
+$("#form").addEventListener("input", saveDraft);
+$("#form").addEventListener("change", e => {
+  if (e.target.classList.contains("ce")) syncDia(e.target.closest(".dia"));
+  if (e.target.id === "e-envio") $("#envio-box").hidden = !e.target.checked;
+  saveDraft();
+});
+$("#copiar").addEventListener("click", () => {
+  const l = document.querySelector('.dia[data-d="lun"]'), ab = l.querySelector(".ab").value, ci = l.querySelector(".ci").value, ce = l.querySelector(".ce").checked;
+  document.querySelectorAll(".dia").forEach(r => { r.querySelector(".ab").value = ab; r.querySelector(".ci").value = ci; r.querySelector(".ce").checked = ce; syncDia(r); });
+  saveDraft(); toast("Horario copiado a todos los días");
+});
+$("#add-prod").addEventListener("click", () => { addProd(); const p = document.querySelectorAll(".prod"); p[p.length - 1].querySelector(".p-nom").focus(); saveDraft(); });
+$("#prods").addEventListener("click", e => {
+  if (!e.target.matches("[data-x]")) return;
+  if (document.querySelectorAll(".prod").length === 1) { toast("Deja al menos un renglón"); return; }
+  e.target.closest(".prod").remove(); saveDraft();
+});
+let ultimo = "";
+$("#form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const o = gather(), err = validar(o);
+  showErrors(err);
+  if (Object.keys(err).length) return;
+  ultimo = resumen(o);
+  $("#res-txt").textContent = ultimo;
+  const url = `https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(ultimo)}`;
+  $("#res-wa").href = url;
+  $("#res").hidden = false; $("#form").hidden = true;
+  if (url.length > 3500) toast("El resumen es largo: si WhatsApp lo corta, usa Copiar resumen.");
+  window.scrollTo({ top: 0, behavior:"smooth" });
+});
+$("#res-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(ultimo); toast("Resumen copiado"); }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($("#res-txt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selecciónalo y cópialo manualmente"); }
+});
+$("#res-edit").addEventListener("click", () => { $("#res").hidden = true; $("#form").hidden = false; });
+
+/* ---------- Arranque ---------- */
+buildDias();
+for (let i = 0; i < 3; i++) addProd();
+restore();
+if (!document.querySelector(".prod")) addProd();
+</script>
+</body>
+</html>
